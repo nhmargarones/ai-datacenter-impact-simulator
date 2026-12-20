@@ -1,0 +1,6 @@
+data/raw/*
+!data/raw/download_log.json
+__pycache__/
+*.pyc
+.env
+.streamlit/secrets.toml

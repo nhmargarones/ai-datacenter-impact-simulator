@@ -1,0 +1,58 @@
+{
+  "egrid_data": {
+    "url": "https://www.epa.gov/system/files/documents/2025-06/egrid2023_data_rev2.xlsx",
+    "accessed": "2026-12-20"
+  },
+  "egrid_shapes": {
+    "url": "https://www.epa.gov/system/files/other-files/2025-01/egrid2023_subregions.zip",
+    "accessed": "2026-12-20"
+  },
+  "aqueduct": {
+    "url": "https://files.wri.org/aqueduct/aqueduct-4-0-water-risk-data.zip",
+    "accessed": "2026-12-20"
+  },
+  "water_impact": {
+    "url": "https://www.hydroshare.org/resource/2f54448714554f83b9655da108f0fd3f/data/contents/WaterIMPACT_data/Water%20IMPACT-Data_Consumption_2022_v1.1.csv",
+    "accessed": "2026-12-20"
+  },
+  "eia_prices": {
+    "url": "https://www.eia.gov/electricity/data/state/xls/861/HS861%202010-.xlsx",
+    "accessed": "2026-12-20"
+  },
+  "ba_zones": {
+    "url": "https://raw.githubusercontent.com/electricitymaps/electricitymaps-contrib/master/geo/world.geojson",
+    "accessed": "2026-12-20"
+  },
+  "acs_pop": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat",
+    "accessed": "2026-12-20"
+  },
+  "acs_income": {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+    "accessed": "2026-12-20"
+  },
+  "gaz_tracts": {
+    "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_tracts_national.zip",
+    "accessed": "2026-12-20"
+  },
+  "gaz_places": {
+    "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip",
+    "accessed": "2026-12-20"
+  },
+  "gaz_counties": {
+    "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_counties_national.zip",
+    "accessed": "2026-12-20"
+  },
+  "eia930_h1": {
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2025_Jan_Jun.csv",
+    "accessed": "2026-12-20"
+  },
+  "eia930_h2": {
+    "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2025_Jul_Dec.csv",
+    "accessed": "2026-12-20"
+  },
+  "ejscreen": {
+    "url": "https://dataverse.harvard.edu/api/access/datafile/10775979",
+    "accessed": "2026-12-20"
+  }
+}
