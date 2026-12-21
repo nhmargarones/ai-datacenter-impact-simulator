@@ -1,5 +1,7 @@
 # AI Data Center Impact Simulator
 
+**[Live demo →](https://ai-datacenter-impact-simulator-eivkzuf89njwirwb4h7673.streamlit.app/)**
+
 Drop a pin anywhere in the contiguous U.S., enter a data center size in MW, and see
 what it would cost the local grid, climate and water supply — then compare it with
 lower-impact sites.
