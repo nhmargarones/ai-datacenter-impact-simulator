@@ -1,6 +1,6 @@
-"""Run all of Phase 1a in order: schema -> download -> load -> summary.
+"""Build the database from the original sources: schema -> download -> load -> summary.
 
-Run:  python scripts/run_phase1a.py
+Run:  python scripts/build_database.py
 """
 import runpy
 from pathlib import Path

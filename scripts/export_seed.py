@@ -1,4 +1,4 @@
-"""Save every reference table to data/seed/*.csv.gz (run after run_phase1a.py).
+"""Save every reference table to data/seed/*.csv.gz (run after build_database.py).
 
 Run:  python scripts/export_seed.py
 """

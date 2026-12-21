@@ -1,7 +1,7 @@
 """Seed data: a compressed copy of every reference table, kept in data/seed/.
 
 Plain terms: building the database from scratch means downloading ~570 MB of
-raw files (scripts/run_phase1a.py). For the online app that is too slow, so the
+raw files (scripts/build_database.py). For the online app that is too slow, so the
 finished tables are saved here as small .csv.gz files (scripts/export_seed.py)
 and loaded straight into an empty database (scripts/load_seed.py, or
 automatically the first time the online app starts).

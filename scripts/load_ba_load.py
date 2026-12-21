@@ -1,4 +1,4 @@
-"""Phase 3a data: each grid operator's (BA's) peak hourly demand.
+"""Grid strain data: each grid operator's (BA's) peak hourly demand.
 
 Plain terms: EIA publishes every BA's demand for every hour (Form EIA-930).
 We use EIA's own cleaned column "Demand (MW) (Adjusted)", take a full year
