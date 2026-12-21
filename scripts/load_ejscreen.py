@@ -1,4 +1,4 @@
-"""Phase 2c data: environmental burden per census tract (archived EJScreen 2.3).
+"""Community profile data: environmental burden per census tract (archived EJScreen 2.3).
 
 Plain terms: EPA's EJScreen ranked every neighborhood on pollution and
 demographic indicators as national percentiles (0 = least burdened, 100 =

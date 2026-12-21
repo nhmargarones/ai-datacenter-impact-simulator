@@ -1,4 +1,4 @@
-# Workload-shifting comparison (Phase 3c)
+# Workload-shifting comparison
 
 Four 100 MW sites at 75% utilization, PUE 1.52, 8,757 hours of 2022 data (Berkeley Lab Water IMPACT v1.1). Grid-side carbon and power-plant water only.
 

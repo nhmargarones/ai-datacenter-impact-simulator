@@ -13,7 +13,7 @@ Plain terms:
    LBNL 2024). The curve itself gives ~1.4-1.7 L/kWh because it assumes every
    watt goes through a cooling tower; we only borrow its shape. ASSUMPTION.
 4. PUE is held constant through the year: no peer-reviewed PUE-vs-temperature
-   equation was found (see assumptions-sources.md). ASSUMPTION.
+   equation was found. ASSUMPTION.
 5. Power-plant water per month uses Berkeley Lab's monthly factors for the
    same grid operator (table water_factors_monthly).
 

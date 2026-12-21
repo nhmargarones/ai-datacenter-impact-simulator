@@ -1,4 +1,4 @@
-"""Phase 2c data: census tracts with population and median household income.
+"""Community profile data: census tracts with population and median household income.
 
 Plain terms: the Census Bureau publishes, for every census tract (a
 neighborhood of ~4,000 people), its population and median household income

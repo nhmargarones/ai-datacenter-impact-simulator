@@ -1,4 +1,4 @@
-"""Checkpoint for Phase 1a: print row counts and a few rows to eyeball."""
+"""Print row counts and a few rows from each table to eyeball after a load."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))

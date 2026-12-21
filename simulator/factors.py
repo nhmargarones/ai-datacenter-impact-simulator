@@ -1,11 +1,11 @@
 """Factors 1-3: electricity, carbon and water for one facility at one site.
 
-Every formula comes from the project brief; every default names its source.
+Every default names its source.
 """
 from dataclasses import dataclass, asdict
 
 HOURS_PER_YEAR = 8_760
-LB_PER_METRIC_TON = 2_204.6       # brief: 1 metric ton = 2,204.6 lb
+LB_PER_METRIC_TON = 2_204.6       # 1 metric ton = 2,204.6 lb
 L_PER_GALLON = 3.78541            # 1 US gallon = 3.78541 L (NIST)
 
 # ---- Defaults (user can change all of these in the app) ----

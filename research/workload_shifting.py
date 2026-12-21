@@ -1,4 +1,4 @@
-"""Phase 3c: how much could moving flexible AI work between sites save?
+"""Workload shifting: how much could moving flexible AI work between sites save?
 
 Setup (plain terms): four 100 MW (IT) data centers, one each in Seattle,
 Phoenix, Chicago and Northern Virginia, each normally running at 75% (EPRI
@@ -86,7 +86,7 @@ annual = pd.DataFrame({"grid operator": [SITES[n] for n in names],
                        "avg kg CO2e/kWh": C.mean(0), "avg L/kWh": W.mean(0),
                        "avg L/kWh (no hydro)": WZ.mean(0)}, index=names)
 best = df[df.flexible_share == 0.2]
-md = ["# Workload-shifting comparison (Phase 3c)", "",
+md = ["# Workload-shifting comparison", "",
       f"Four 100 MW sites at 75% utilization, PUE 1.52, {len(hours):,} hours of 2022 data "
       "(Berkeley Lab Water IMPACT v1.1). Grid-side carbon and power-plant water only.", "",
       "## Hourly-average intensities", "", annual.round(3).to_markdown(), "",

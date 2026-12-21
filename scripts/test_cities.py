@@ -1,6 +1,6 @@
-"""Phase 1b checkpoint: run factors 1-3 for the four test cities.
+"""Check factors 1-3 against a hand calculation and four test cities.
 
-1. Re-does the brief's sanity check with its own inputs (utilization 0.80,
+1. Re-does a hand-calculated sanity check (utilization 0.80,
    PUE 1.52, WUE 0.36, 800 lb/MWh) to prove the formulas are right.
 2. Looks up Seattle, Phoenix, Chicago and Northern Virginia and prints
    100 MW results with the current defaults.
@@ -14,7 +14,7 @@ import pandas as pd
 from simulator.factors import compute, DEFAULTS, L_PER_GALLON
 from simulator.lookup import lookup
 
-# ---- 1. sanity check from the brief ----
+# ---- 1. hand-calculated sanity check ----
 fake = SimpleNamespace(co2e_lb_per_mwh=800, nox_lb_per_mwh=None, so2_lb_per_mwh=None,
                        ewif_l_per_kwh=None, ewif_no_hydro_l_per_kwh=None, price_cents_per_kwh=None)
 r = compute(100, fake, utilization=0.80, pue=1.52, wue=0.36)
@@ -22,7 +22,7 @@ checks = [("total MWh", r.total_mwh, 1.07e6), ("on-site water L", r.onsite_water
           ("CO2e t", r.co2e_tonnes, 387_000)]
 for name, got, want in checks:
     ok = abs(got - want) / want < 0.01
-    print(f"sanity {name:16s} got {got:,.0f}  brief ~{want:,.0f}  {'PASS' if ok else 'FAIL'}")
+    print(f"sanity {name:16s} got {got:,.0f}  expected ~{want:,.0f}  {'PASS' if ok else 'FAIL'}")
     assert ok
 
 # ---- 2. four test cities ----

@@ -1,6 +1,4 @@
--- AI Data Center Impact Simulator: MySQL schema (Phase 1a)
--- Based on the "Database tables" section of the project brief.
--- Changes from the brief are marked "CHANGE:" with the reason.
+-- AI Data Center Impact Simulator: MySQL schema
 -- Map polygons stay as files in data/boundaries/; MySQL holds attributes.
 
 CREATE TABLE IF NOT EXISTS grid_subregions (
@@ -10,13 +8,13 @@ CREATE TABLE IF NOT EXISTS grid_subregions (
     nox_lb_per_mwh      DECIMAL(10,4),   -- eGRID SRNOXRTA
     so2_lb_per_mwh      DECIMAL(10,4),   -- eGRID SRSO2RTA
     renewable_pct       DECIMAL(6,3),    -- eGRID SRTRPR (total renewables incl. hydro), percent
-    nonhydro_renewable_pct DECIMAL(6,3), -- CHANGE: eGRID SRTHPR, useful for factor 5
-    annual_gen_mwh      DECIMAL(16,1),   -- CHANGE: eGRID SRNGENAN, for context
+    nonhydro_renewable_pct DECIMAL(6,3), -- eGRID SRTHPR, useful for factor 5
+    annual_gen_mwh      DECIMAL(16,1),   -- eGRID SRNGENAN, for context
     data_year           SMALLINT NOT NULL,
     source              VARCHAR(255) NOT NULL
 );
 
--- CHANGE: new helper table. How much of each eGRID subregion's generation
+-- Helper table. How much of each eGRID subregion's generation
 -- comes from each balancing authority (from eGRID plant data). Used to turn
 -- Berkeley Lab's balancing-authority water factors into subregion factors.
 CREATE TABLE IF NOT EXISTS subregion_ba_mix (
@@ -42,23 +40,23 @@ CREATE TABLE IF NOT EXISTS water_basins (
     source          VARCHAR(255) NOT NULL
 );
 
--- CHANGE: primary key is (region_type, region_code) instead of region_code,
--- because we store balancing-authority factors AND derived subregion factors.
+-- Primary key is (region_type, region_code) because we store both
+-- balancing-authority factors and derived subregion factors.
 CREATE TABLE IF NOT EXISTS water_factors (
     region_type         VARCHAR(20) NOT NULL,   -- 'balancing_authority' or 'egrid_subregion'
     region_code         VARCHAR(10) NOT NULL,
     ewif_l_per_kwh      DECIMAL(10,4),          -- water CONSUMED per kWh used (hydro evaporation
                                                 --   counted for primary-purpose hydro reservoirs)
-    ewif_no_hydro_l_per_kwh DECIMAL(10,4),      -- CHANGE: same, but hydro evaporation set to zero
-    withdrawal_l_per_kwh DECIMAL(10,4),         -- CHANGE: water WITHDRAWN per kWh used
-    coverage_pct        DECIMAL(6,2),           -- CHANGE: subregion rows only, % of generation
+    ewif_no_hydro_l_per_kwh DECIMAL(10,4),      -- same, but hydro evaporation set to zero
+    withdrawal_l_per_kwh DECIMAL(10,4),         -- water WITHDRAWN per kWh used
+    coverage_pct        DECIMAL(6,2),           -- subregion rows only, % of generation
                                                 --   whose BA had a Berkeley Lab factor
     data_year           SMALLINT,
     source              VARCHAR(255) NOT NULL,
     PRIMARY KEY (region_type, region_code)
 );
 
--- CHANGE: new table. Monthly water factors (feeds factor 4, seasonal cooling).
+-- Monthly water factors (feeds factor 4, seasonal cooling).
 CREATE TABLE IF NOT EXISTS water_factors_monthly (
     region_type     VARCHAR(20) NOT NULL,
     region_code     VARCHAR(10) NOT NULL,
@@ -77,9 +75,9 @@ CREATE TABLE IF NOT EXISTS electricity_prices (
 CREATE TABLE IF NOT EXISTS candidate_sites (
     site_id         INT AUTO_INCREMENT PRIMARY KEY,
     name            VARCHAR(100) NOT NULL,
-    layer           CHAR(1),          -- CHANGE: 'A' = data center market, 'B' = grid-region representative
-    why             VARCHAR(255),     -- CHANGE: reason included + source
-    geocode_source  VARCHAR(255),     -- CHANGE: where lat/lon came from
+    layer           CHAR(1),          -- 'A' = data center market, 'B' = grid-region representative
+    why             VARCHAR(255),     -- reason included + source
+    geocode_source  VARCHAR(255),     -- where lat/lon came from
     lat             DECIMAL(9,6) NOT NULL,
     lon             DECIMAL(9,6) NOT NULL,
     subregion_code  VARCHAR(8),
@@ -110,7 +108,7 @@ CREATE TABLE IF NOT EXISTS results (
     total_mwh       DECIMAL(16,1),
     cost_usd        DECIMAL(16,2),
     co2e_tonnes     DECIMAL(16,1),
-    nox_tonnes      DECIMAL(14,2),   -- CHANGE: brief asks to report NOx/SO2
+    nox_tonnes      DECIMAL(14,2),   -- NOx and SO2 reported alongside CO2e
     so2_tonnes      DECIMAL(14,2),
     onsite_water_l  DECIMAL(20,1),
     offsite_water_l DECIMAL(20,1),
@@ -129,7 +127,7 @@ CREATE TABLE IF NOT EXISTS monthly_results (
     FOREIGN KEY (scenario_id) REFERENCES scenarios(scenario_id)
 );
 
--- CHANGE (Phase 2c): census tracts with population and income, for the
+-- Census tracts with population and income, for the
 -- community profile (population within 10 / 25 miles of the pin).
 CREATE TABLE IF NOT EXISTS census_tracts (
     geoid              CHAR(11) NOT NULL PRIMARY KEY,
@@ -141,7 +139,7 @@ CREATE TABLE IF NOT EXISTS census_tracts (
     INDEX (lat, lon)
 );
 
--- CHANGE (Phase 3a): each grid operator's hourly demand summary, for the
+-- Each grid operator's hourly demand summary, for the
 -- "share of regional peak load" context metric in factor 1.
 CREATE TABLE IF NOT EXISTS ba_load (
     ba_code     VARCHAR(10) NOT NULL PRIMARY KEY,
@@ -153,7 +151,7 @@ CREATE TABLE IF NOT EXISTS ba_load (
     source      VARCHAR(255) NOT NULL
 );
 
--- CHANGE (Phase 2c): environmental burden from archived EJScreen 2.3 (2024
+-- Environmental burden from archived EJScreen 2.3 (2024
 -- data, frozen). National percentiles 0-100 per census tract.
 CREATE TABLE IF NOT EXISTS ej_tracts (
     geoid               CHAR(11) NOT NULL PRIMARY KEY,

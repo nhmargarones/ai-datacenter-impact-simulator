@@ -1,6 +1,6 @@
-"""Phase 2d data: the fixed list of alternative sites (factor 7, version 1).
+"""Alternative sites: the fixed list of alternative sites (factor 7, version 1).
 
-Two layers (see /assumptions-sources.md section 3):
+Two layers:
   A. Today's data center markets (CBRE North America Data Center Trends
      H1 2026 primary/emerging markets; Google campus list, datacenters.google/efficiency).
   B. One representative point for every contiguous-U.S. eGRID region that has
@@ -9,9 +9,9 @@ Two layers (see /assumptions-sources.md section 3):
 Every coordinate comes from the Census 2024 Gazetteer (the internal point of
 the named place or county), not typed by hand.
 
-Layer B rule (CHANGE from the research note, which suggested the PNNL data
-center atlas): the most populous Census place in that eGRID region (ACS
-2020-2024 B01003). Reproducible and needs no extra data source.
+Layer B rule: the most populous Census place in that eGRID region (ACS
+2020-2024 B01003). Chosen over the PNNL data center atlas because it is
+reproducible and needs no extra data source.
 
 Run:  python scripts/load_candidate_sites.py   (after load_egrid / load_aqueduct)
 """
